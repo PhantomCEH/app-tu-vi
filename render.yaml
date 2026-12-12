@@ -1,0 +1,17 @@
+# Deploy lên Render (Blueprint). Gói free ngủ sau 15 phút không truy cập.
+services:
+  - type: web
+    name: app-tu-vi
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # Tên miền chính (vd. https://app-tu-vi.onrender.com): dùng cho canonical, og:url, sitemap.
+      # Render hỏi giá trị khi tạo Blueprint; điền URL dịch vụ sau khi biết.
+      - key: TEN_MIEN_CHINH
+        sync: false
