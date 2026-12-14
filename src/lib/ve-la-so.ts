@@ -42,7 +42,7 @@ const FONT = "'Be Vietnam Pro','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-ser
 export const SAO_HUNG = new Set([
   'Kình Dương', 'Đà La', 'Địa Không', 'Địa Kiếp', 'Hỏa Tinh', 'Linh Tinh',
   'Thiên Hình', 'Thiên Riêu', 'Thiên Khốc', 'Thiên Hư', 'Cô Thần', 'Quả Tú', 'Kiếp Sát', 'Phá Toái',
-  'Thiên Không', 'Lưu Hà', 'Thiên La', 'Địa Võng', 'Thiên Thương', 'Thiên Sứ',
+  'Thiên Không', 'Lưu Hà', 'Thiên La', 'Địa Võng', 'Thiên Thương', 'Thiên Sứ', 'Thiên Nguyệt', 'Âm Sát',
   'L.Kình Dương', 'L.Đà La', 'L.Tang Môn', 'L.Bạch Hổ', 'L.Thiên Khốc', 'L.Thiên Hư', 'L.Hóa Kỵ',
 ]);
 const UU_TIEN = ['Lộc Tồn', 'Thiên Mã', 'Tả Phù', 'Hữu Bật', 'Văn Xương', 'Văn Khúc', 'Thiên Khôi', 'Thiên Việt',

@@ -320,3 +320,15 @@ test('tháng nhuận mặc định chia đôi: 1–15 tháng đó, 16+ tháng sa
   assert.equal(ls({ thangAm: 4, ngayAm: 16, nhuan: true }).thangTinh, 5);
   assert.equal(ls({ thangAm: 4, ngayAm: 16, nhuan: true }, { thangNhuan: 'thang-hien-tai' }).thangTinh, 4);
 });
+
+test('sao theo tháng bổ sung: Thiên Nguyệt, Thiên Vu, Âm Sát, Nguyệt Giải', () => {
+  const bang: Record<string, string> = {
+    'Thiên Nguyệt': 'Tuất Tỵ Thìn Dần Mùi Mão Hợi Mùi Dần Ngọ Tuất Dần',
+    'Thiên Vu': 'Tỵ Thân Dần Hợi Tỵ Thân Dần Hợi Tỵ Thân Dần Hợi',
+    'Âm Sát': 'Dần Tý Tuất Thân Ngọ Thìn Dần Tý Tuất Thân Ngọ Thìn',
+    'Nguyệt Giải': 'Thân Thân Tuất Tuất Tý Tý Dần Dần Thìn Thìn Ngọ Ngọ',
+  };
+  for (const [sao, s] of Object.entries(bang)) row(s).forEach((chi, i) => {
+    assert.equal(CHI[timSao(ls({ thangAm: i + 1 }), sao)], CHI[chi], `${sao} tháng ${i + 1}`);
+  });
+});

@@ -248,3 +248,7 @@ button, input, select { font: inherit; color: inherit; }
   .wiki-hai-cot { grid-template-columns: 1fr; }
   .wiki-mieu { grid-template-columns: repeat(6, 1fr); }
 }
+.bang-cuon { overflow-x: auto; }
+.bang-di-ban { border-collapse: collapse; width: 100%; font-size: 0.92em; margin: 6px 0 14px; }
+.bang-di-ban th, .bang-di-ban td { border: 1px solid var(--vien, #ddd); padding: 4px 8px; text-align: left; vertical-align: top; }
+.bang-di-ban th { background: var(--nhat); }

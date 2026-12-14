@@ -214,7 +214,7 @@ Tham | Thìn,Tuất=Dễ kiếm tiền, hay gặp quý nhân. | Tý,Ngọ=Ra ngo
 Cự | Tý,Ngọ,Hợi=Được vì nể, dễ kiếm tiền, lời nói được tin. | Thìn,Tuất,Tỵ=Hay vướng thị phi, kiện tụng; cần cẩn thận khi đi xa.
 Tướng | Tỵ,Hợi,Sửu,Mùi=Được kính trọng, dễ kiếm tiền. | Mão,Dậu=Xa nhà ít lợi nhưng vẫn được mến.
 Lương | Tý,Ngọ=Được kính trọng, yêu mến, hay lui tới chỗ quyền quý. | Sửu,Mùi=Gặp quý nhân. | Tỵ,Hợi=Nay đây mai đó, hay sống xa quê.
-Sát | Dần,Thân=Hay gặp quý nhân; có uy nên được nể, lời nói được tin. | Tý,Ngọ=Được nể và tin, gần chỗ quyền quý nhưng không nên ra ngoài nhiều. | Thìn,Tuất=Ra ngoài bất lợi.
+Sát | Dần,Thân=Hay gặp quý nhân; có uy nên được nể, lời nói được tin. | Tý,Ngọ=Được nể và tin, gần chỗ quyền quý; ra ngoài có uy, nhưng cần giữ an toàn khi đi lại. | Thìn,Tuất=Ra ngoài nhiều thử thách; có sách (Trung Châu) cho là ra ngoài vẫn có lợi, có uy.
 Phá | Tý,Ngọ=Được nể, dễ kiếm tiền nhưng đôi khi gặp bất trắc. | Dần,Thân=Hay gặp rủi ro khi đi lại, có kẻ rình hại; cần cẩn thận. | Thìn,Tuất=May rủi đi liền; người quý mến nhiều mà kẻ ganh ghét cũng không ít.
 
 # Tật Ách | sonchu.vn/nghien-cuu/chuong-24-cung-tat-ach.md
@@ -273,7 +273,7 @@ Nhật+Nguyệt | Tiền bạc trước ít sau nhiều.
 Nhật+Cự | Dần=Giàu có, dễ kiếm tiền. | Thân=Vất vả mới có tiền.
 Nhật+Lương | Mão=Giàu có, dễ kiếm tiền. | Dậu=Vất vả mới có tiền.
 Cơ | Tỵ,Ngọ,Mùi=Tiền bạc đầy đủ. | Hợi,Tý,Sửu=Kiếm tiền chậm và khó.
-Cơ+Lương | Làm giàu dễ dàng.
+Cơ+Lương | Kiếm tiền bằng mưu tính, chuyên môn; hợp nghề tư vấn, kỹ thuật hơn là buôn bán.
 Cơ+Cự | Kinh doanh, cạnh tranh gắt mà giàu.
 Cơ+Nguyệt | Thân=Tay trắng lập nghiệp nhưng khá giả. | Dần=Thành bại thất thường, kiếm tiền chậm.
 Phủ | Tỵ,Hợi=Rất giàu, giữ của bền. | Sửu,Mùi,Mão,Dậu=Giàu nhưng kém rực rỡ hơn.
@@ -281,8 +281,8 @@ Nguyệt | Dậu,Tuất,Hợi=Giàu có, dễ kiếm tiền. | Mão,Thìn,Tỵ=V
 Tham | Thìn,Tuất=Tiền đến nhanh và dễ, càng về già càng giàu. | Tý,Ngọ=Hay tiêu hoang vì ăn chơi, dễ túng. | Dần,Thân=Tiền vào tay này ra tay kia.
 Cự | Tý,Ngọ,Hợi=Tay trắng lập nghiệp, có lúc phát mạnh, nhất là khi thời cuộc biến động. | Tỵ,Thìn,Tuất=Tiền bạc tụ tán, hay túng và dễ vướng thị phi.
 Tướng | Tỵ,Hợi,Sửu,Mùi=Tiền bạc đầy đủ, hay có mối lợi tự đến. | Mão,Dậu=Mức vừa; hợp nghề kỹ thuật.
-Lương | Tý,Ngọ=Giàu có, không phải lo sinh kế. | Sửu,Mùi=Tiền bạc ở mức vừa. | Tỵ,Hợi=Đi nhiều nơi kiếm tiền nhưng hay tiêu hoang.
-Sát | Dần,Thân=Trước ít sau nhiều, đứng tuổi kiếm tiền nhanh. | Tý,Ngọ=Tụ tán thất thường nhưng hay tìm được mối lợi. | Thìn,Tuất=Hay thiếu thốn.
+Lương | Tý,Ngọ=Sinh kế vững, tiền đến từ danh tiếng, chuyên môn (danh trước lợi sau). | Sửu,Mùi=Tiền bạc ở mức vừa. | Tỵ,Hợi=Đi nhiều nơi kiếm tiền nhưng hay tiêu hoang.
+Sát | Dần,Thân=Trước ít sau nhiều, đứng tuổi kiếm tiền nhanh. | Tý,Ngọ=Tụ tán thất thường nhưng hay tìm được mối lợi. | Thìn,Tuất=Tiền bạc lên xuống, phải tự gây dựng; có sách (Trung Châu) cho là thành phú cục nếu gặp Lộc.
 Phá | Tý,Ngọ=Kiếm tiền nhanh nhưng tiêu cũng mạnh. | Thìn,Tuất=Tụ tán thất thường nhưng hết lại có. | Dần,Thân=Kiếm tiền khó, thu ít chi nhiều; hợp nghề thủ công.
 
 # Phu Thê | sonchu.vn/nghien-cuu/chuong-27-cung-phu-the.md

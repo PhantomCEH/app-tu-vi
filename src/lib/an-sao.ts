@@ -125,7 +125,7 @@ export const MIEU_HAM: Record<string, string> = {
  */
 export const DAC_DIA_PHU: Record<string, { dac: string; hamConLai: boolean }> = {
   'Kình Dương': { dac: 'Thìn Tuất Sửu Mùi', hamConLai: true },
-  'Đà La': { dac: 'Thìn Tuất Sửu Mùi', hamConLai: true },
+  'Đà La': { dac: 'Thìn Tuất Sửu Mùi', hamConLai: true }, // dị bản: thêm Tỵ Hợi (Khảo Luận, Luận giải)
   // Hỏa Linh, Xương Khúc: gần như mọi sách đều có "hãm địa" → các cung còn lại là hãm (Tử Vi Khảo Luận).
   'Hỏa Tinh': { dac: 'Dần Mão Thìn Tỵ Ngọ', hamConLai: true },
   'Linh Tinh': { dac: 'Dần Mão Thìn Tỵ Ngọ', hamConLai: true },
@@ -140,9 +140,14 @@ export const DAC_DIA_PHU: Record<string, { dac: string; hamConLai: boolean }> = 
   'Bạch Hổ': { dac: 'Dần Thân Mão Dậu', hamConLai: true },
   'Thiên Khốc': { dac: 'Tý Ngọ Mão Dậu Sửu Mùi', hamConLai: false },
   'Thiên Hư': { dac: 'Tý Ngọ Mão Dậu Sửu Mùi', hamConLai: false },
-  'Thiên Mã': { dac: 'Tỵ Dần', hamConLai: false },
+  'Thiên Mã': { dac: 'Tỵ Dần Thân', hamConLai: false },
   'Thiên Hình': { dac: 'Dần Thân Mão Dậu', hamConLai: false },
   'Thiên Riêu': { dac: 'Dần Mão Dậu Tuất', hamConLai: true },
+  // Bổ sung theo Tử Vi Khảo Luận (Hoàng Thường – Hàm Chương)
+  'Tả Phù': { dac: 'Thìn Tuất Sửu Mùi', hamConLai: false },
+  'Hữu Bật': { dac: 'Thìn Tuất Sửu Mùi', hamConLai: false },
+  'Thiên Không': { dac: 'Dần Thân Tỵ Hợi', hamConLai: true },
+  'Thanh Long': { dac: 'Thìn Tuất Sửu Mùi', hamConLai: false },
 };
 /** Đắc/hãm của phụ tinh tại cung `chi` (undefined nếu nguồn không nói). */
 export function dacTinhPhu(ten: string, chi: number): DacTinh | undefined {
@@ -344,6 +349,10 @@ export function anLaSo(dv: DauVaoLaSo, tuyChon: TuyChonAnSao = {}): LaSo {
   them(1 + (m - 1), 'Thiên Y', 'phu-tinh');
   them(8 + (m - 1), 'Thiên Giải', 'phu-tinh');
   them(7 + (m - 1), 'Địa Giải', 'phu-tinh');
+  them(C(['Tuất', 'Tỵ', 'Thìn', 'Dần', 'Mùi', 'Mão', 'Hợi', 'Mùi', 'Dần', 'Ngọ', 'Tuất', 'Dần'][m - 1]), 'Thiên Nguyệt', 'phu-tinh');
+  them(C(['Tỵ', 'Thân', 'Dần', 'Hợi'][(m - 1) % 4]), 'Thiên Vu', 'phu-tinh');
+  them(C(['Dần', 'Tý', 'Tuất', 'Thân', 'Ngọ', 'Thìn'][(m - 1) % 6]), 'Âm Sát', 'phu-tinh');
+  them(8 + 2 * Math.floor((m - 1) / 2), 'Nguyệt Giải', 'phu-tinh');
 
   // Sao theo giờ
   const xuong = mod(10 - g, 12), khuc = mod(4 + g, 12);

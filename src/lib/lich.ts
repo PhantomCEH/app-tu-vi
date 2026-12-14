@@ -332,6 +332,18 @@ function parseMoc(s: string) {
   return phutTuyetDoi({ nam: y, thang: mo, ngay: da }, h, mi);
 }
 
+/** Giai đoạn các nguồn ghi giờ pháp lý khác nhau (ĐX-74): [từ, đến (không gồm), áp dụng cho miền]. */
+const GIAI_DOAN_CHUA_CHAC: Array<[string, string, Mien | 'ca-hai']> = [
+  ['1945-03-14 00:00', '1945-04-01 00:00', 'ca-hai'], // chuyển sang giờ Tokyo (+9) không đồng loạt
+  ['1945-09-02 00:00', '1947-04-01 00:00', 'nam'], // miền Nam: +7 hay vẫn +8/+9 tuỳ vùng
+  ['1975-05-01 00:00', '1975-06-13 00:00', 'nam'], // miền Nam đổi về +7: nguồn ghi 1/5 hoặc 13/6/1975
+];
+/** Thời điểm sinh có nằm trong giai đoạn giờ pháp lý chưa chắc chắn không. */
+export function muiGioChuaChac(d: NgayDuong, gio: number, phut: number, mien: Mien = 'bac'): boolean {
+  const t = phutTuyetDoi(d, gio, phut);
+  return GIAI_DOAN_CHUA_CHAC.some(([a, b, m]) => (m === 'ca-hai' || m === mien) && t >= parseMoc(a) && t < parseMoc(b));
+}
+
 /** Độ lệch UTC (phút) của giờ pháp lý tại Việt Nam ở thời điểm địa phương đã cho. */
 export function doLechPhapLy(d: NgayDuong, gio: number, phut: number, mien: Mien = 'bac'): number {
   const bang = mien === 'nam' ? LICH_SU_MUI_GIO_NAM : LICH_SU_MUI_GIO_BAC;
@@ -404,6 +416,7 @@ export function lapThongTinSinh(v: DauVaoSinh, o: TuyChonSinh = {}): ThongTinSin
     if (cheDo === 'mui-gio-chuan') {
       t = utc + 420;
       if (lech !== 420) ghiChu.push(`Giờ pháp lý lúc đó là UTC${lech >= 0 ? '+' : ''}${lech / 60}; quy về UTC+7: ${lech > 420 ? 'lùi' : 'tiến'} ${Math.abs(lech - 420)} phút.`);
+      if (muiGioChuaChac(duong, v.gio, phut, mien)) ghiChu.push('Lưu ý: giai đoạn này các nguồn ghi giờ pháp lý khác nhau. Nếu giờ sinh gần ranh giới hai giờ âm, nên lập thêm lá số với tuỳ chọn "Giữ nguyên giờ đồng hồ" để so.');
     } else {
       const kd = o.kinhDo ?? 105.85;
       if (o.kinhDo === undefined) ghiChu.push('Chưa có kinh độ nơi sinh, tạm dùng Hà Nội (105,85°Đ).');

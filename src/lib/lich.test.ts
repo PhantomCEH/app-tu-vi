@@ -114,3 +114,14 @@ test('lập thông tin sinh', () => {
   assert.deepEqual([s.duongChuan.gio, s.duongChuan.phut], [12, 5]); // Sài Gòn ở phía đông kinh tuyến 105° → sớm ~5 phút
   assert.throws(() => lapThongTinSinh({ nam: 2023, thang: 2, ngay: 29, gio: 1 }));
 });
+
+test('cảnh báo múi giờ ở giai đoạn nguồn ghi khác nhau', async () => {
+  const { muiGioChuaChac } = await import('./lich.ts');
+  assert.equal(muiGioChuaChac({ nam: 1946, thang: 6, ngay: 1 }, 10, 0, 'nam'), true);
+  assert.equal(muiGioChuaChac({ nam: 1946, thang: 6, ngay: 1 }, 10, 0, 'bac'), false);
+  assert.equal(muiGioChuaChac({ nam: 1945, thang: 3, ngay: 20 }, 10, 0, 'bac'), true);
+  assert.equal(muiGioChuaChac({ nam: 1975, thang: 5, ngay: 20 }, 10, 0, 'nam'), true);
+  assert.equal(muiGioChuaChac({ nam: 1975, thang: 6, ngay: 20 }, 10, 0, 'nam'), false);
+  const tt = lapThongTinSinh({ lich: 'duong', nam: 1946, thang: 6, ngay: 1, gio: 10, phut: 0 }, { cheDoGio: 'mui-gio-chuan', mien: 'nam' });
+  assert.ok(tt.ghiChu.some((g) => /nguồn ghi giờ pháp lý khác nhau/.test(g)));
+});
