@@ -231,6 +231,7 @@ const TEN_TUY_CHON: Record<string, string> = {
   'duong-vu-am-dong': 'Dương·Vũ·Âm·Đồng', 'duong-vu-dong-am': 'Dương·Vũ·Đồng·Âm', 'duong-vu-phu-dong': 'Dương·Vũ·Phủ·Đồng', 'duong-vu-dong-tuong': 'Dương·Vũ·Đồng·Tướng',
   'luong-tu-phu-vu': 'Khoa Thiên Phủ', 'luong-tu-ta-vu': 'Khoa Tả Phù', 'tham-am-bat-co': 'Khoa Hữu Bật', 'tham-am-duong-co': 'Khoa Thái Dương',
   'dinh-than-canh-thin': 'Đinh Thân·Canh Thìn', 'dinh-than-canh-mao': 'Đinh Thân·Canh Mão', 'dinh-thin-canh-than': 'Đinh Thìn·Canh Thân',
+  'nam-thuan-nu-nghich': 'nam thuận nữ nghịch', 'theo-am-duong': 'theo âm dương', 'dau-quan': 'từ Đẩu Quân', 'tieu-han': 'từ tiểu hạn',
   'thang-hien-tai': 'tính như tháng đó', 'thang-sau': 'tính như tháng sau', 'chia-doi': '1–15 tháng đó, 16+ tháng sau',
 };
 /** Dòng mô tả trường phái đang dùng (Tứ Hoá Canh/Nhâm/Mậu, tháng nhuận). */

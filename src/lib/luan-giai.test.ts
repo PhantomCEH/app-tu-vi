@@ -24,7 +24,14 @@ test('cách cục: điều kiện cấu trúc luôn đúng khi nhận diện', (
     switch (cach.id) {
       case 'tu-phu-dong-cung': assert.ok(['Dần', 'Thân'].includes(m.tenChi)); break; // Tử Phủ chỉ đồng cung ở Dần Thân
       case 'kinh-da-giap-menh': assert.equal(co(ls, 'Lộc Tồn'), ls.menh); break; // Kình Đà kẹp nhau quanh Lộc Tồn
-      case 'ma-dau-doi-kiem': assert.equal(m.tenChi, 'Ngọ'); break;
+      case 'ma-dau-doi-kiem': case 'ma-dau-doi-kiem-pha': assert.equal(m.tenChi, 'Ngọ'); assert.ok(m.sao.some((x) => x.ten === 'Kình Dương')); break;
+      case 'nhat-chieu-loi-mon': assert.ok(ls.dauVao.chiGio >= 3 && ls.dauVao.chiGio <= 8); break;
+      case 'nguyet-lang-thien-mon': assert.ok(ls.dauVao.chiGio < 3 || ls.dauVao.chiGio > 8); break;
+      case 'loc-hop-uyen-uong': assert.equal(co(ls, 'Lộc Tồn'), ls.menh); assert.equal(co(ls, 'Hóa Lộc'), ls.menh); break;
+      case 'that-sat-trieu-dau': assert.ok(['Dần', 'Thân'].includes(m.tenChi)); break;
+      case 'that-sat-nguong-dau': assert.ok(['Tý', 'Ngọ'].includes(m.tenChi)); break;
+      case 'tai-am-giap-an': case 'hinh-ky-giap-an': assert.equal(co(ls, 'Thiên Tướng'), ls.menh); break;
+      case 'hung-tu-can-nguyen': assert.ok(['Mùi', 'Ngọ'].includes(m.tenChi)); break;
       case 'cu-co-dong-lam': assert.ok(['Mão', 'Dậu'].includes(m.tenChi)); break;
       case 'menh-vo-chinh-dieu': assert.ok(!m.sao.some((s) => s.nhom === 'chinh-tinh')); break;
       case 'nhat-nguyet-chieu-bich': assert.ok(['Sửu', 'Mùi'].includes(ls.cung.find((c) => c.ten === 'Điền Trạch')!.tenChi)); break;
@@ -120,3 +127,34 @@ test('hạn tháng: tháng Giêng tại lưu Đẩu Quân, 12 tháng đi thuận
   assert.equal(luanGiai(ls, 2026).van!.thang.length, 12);
   assert.match(inVanBan(ls, luanGiai(ls, 2026)), /Hạn từng tháng/);
 });
+
+test('vận: Tứ Hoá đại vận theo can cung đại vận, trùng động, đồng hạn', async () => {
+  const { luuNien, cungTheoTen } = await import('./an-sao.ts');
+  for (const ls of MAU.slice(0, 80)) {
+    const ln = luuNien(ls, ls.dauVao.namAm + 40);
+    assert.ok(ln.daiVan >= 0 && ln.daiVanCan === ls.cung[ln.daiVan].can);
+    assert.equal(ln.daiVanSao.length, 12);
+    const v = luanVan(ls, ls.dauVao.namAm + 40);
+    assert.equal(v.doan.filter((d) => / đại vận vào cung /.test(d.tieuDe)).length, 4);
+    for (const d of v.doan) assert.ok(!/undefined|NaN/.test(d.tieuDe + d.noiDung + d.canCu.join()), d.tieuDe);
+  }
+  // trẻ chưa vào đại vận: đồng hạn (2 tuổi → Tài Bạch)
+  const nho = MAU.find((l) => l.cuc.so >= 4)!;
+  const v = luanVan(nho, nho.dauVao.namAm + 1);
+  assert.ok(!v.daiVan);
+  assert.match(v.doan.find((d) => d.tieuDe.startsWith('Đồng hạn'))!.tieuDe, new RegExp(cungTheoTen(nho, 'Tài Bạch').ten));
+});
+
+test('tuỳ chọn vận: lưu nguyệt từ tiểu hạn, tiểu hạn theo âm dương', async () => {
+  const { lapLaSo: lap, luuNien } = await import('./an-sao.ts');
+  const { cungThangGieng } = await import('./luan-giai.ts');
+  const sinh = { lich: 'duong' as const, nam: 1991, thang: 5, ngay: 15, gio: 14, phut: 30, gioiTinh: 'nam' as const }; // Tân Mùi: âm nam
+  const a = lap(sinh, {}, { luuNguyet: 'tieu-han' });
+  assert.equal(cungThangGieng(a, 2026), luuNien(a, 2026).tieuVan);
+  const thuong = lap(sinh), amDuong = lap(sinh, {}, { tieuHan: 'theo-am-duong' });
+  const tv = (l: LaSo, k: number) => l.cung.find((c) => c.tieuVan === (l.chiNam + k) % 12)!.chi;
+  assert.equal(tv(thuong, 0), tv(amDuong, 0)); // cùng cung khởi
+  assert.equal((tv(thuong, 1) - tv(thuong, 0) + 12) % 12, 1); // nam: thuận
+  assert.equal((tv(amDuong, 1) - tv(amDuong, 0) + 12) % 12, 11); // âm nam theo âm dương: nghịch
+});
+

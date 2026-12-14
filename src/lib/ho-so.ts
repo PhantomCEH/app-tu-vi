@@ -36,7 +36,7 @@ export function lapLaSoTuHoSo(hs: HoSo): LaSo {
   const ls = lapLaSo(
     { lich: hs.lich, nam: hs.nam, thang: hs.thang, ngay: hs.ngay, nhuan: hs.nhuan, gio: hs.gio, phut: hs.phut, gioiTinh: hs.gioiTinh, hoTen: hs.hoTen },
     tuyChonSinh,
-    { thangNhuan: tc.thangNhuan, tuHoaCanh: tc.tuHoaCanh, tuHoaNham: tc.tuHoaNham, tuHoaMau: tc.tuHoaMau, luuHa: tc.luuHa },
+    { thangNhuan: tc.thangNhuan, tuHoaCanh: tc.tuHoaCanh, tuHoaNham: tc.tuHoaNham, tuHoaMau: tc.tuHoaMau, luuHa: tc.luuHa, tieuHan: tc.tieuHan, luuNguyet: tc.luuNguyet },
   );
   if (hs.noiSinh === NUOC_NGOAI) ls.thongTinSinh?.ghiChu.unshift('Sinh ở nước ngoài: dùng giờ đồng hồ địa phương nơi sinh.');
   return ls;
@@ -44,7 +44,7 @@ export function lapLaSoTuHoSo(hs: HoSo): LaSo {
 
 // ───────────── Mã hoá hash: #l=d&d=1990-05-15&h=14:30&g=nam&ns=HN&t=Tên&o=cg:mat-troi,tn:chia-doi ─────────────
 
-const KHOA_TC: Record<string, keyof TuyChonLaSo> = { cg: 'cheDoGio', ty: 'gioTyMuon', tn: 'thangNhuan', hc: 'tuHoaCanh', hn: 'tuHoaNham', hm: 'tuHoaMau', lh: 'luuHa' };
+const KHOA_TC: Record<string, keyof TuyChonLaSo> = { cg: 'cheDoGio', ty: 'gioTyMuon', tn: 'thangNhuan', hc: 'tuHoaCanh', hn: 'tuHoaNham', hm: 'tuHoaMau', lh: 'luuHa', th: 'tieuHan', lng: 'luuNguyet' };
 const p2 = (n: number) => String(n).padStart(2, '0');
 
 export function maHoaHoSo(hs: HoSo): string {

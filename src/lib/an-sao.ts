@@ -51,6 +51,10 @@ export type TuyChonAnSao = {
   tuHoaMau?: 'tham-am-bat-co' | 'tham-am-duong-co';
   /** Lưu Hà can Đinh/Canh/Tân: Thân–Thìn–Mão (mặc định), Thân–Mão–Thìn, hoặc Thìn–Thân–Mão (bảng cũ). */
   luuHa?: 'dinh-than-canh-thin' | 'dinh-than-canh-mao' | 'dinh-thin-canh-than';
+  /** Tiểu hạn: nam thuận, nữ nghịch (mặc định) hay dương nam/âm nữ thuận, âm nam/dương nữ nghịch (Khảo Luận, Nghiệm Lý). */
+  tieuHan?: 'nam-thuan-nu-nghich' | 'theo-am-duong';
+  /** Hạn tháng: tháng Giêng tại lưu Đẩu Quân (mặc định) hay tại cung tiểu hạn của năm (Chỉ Nam, Khảo Luận, Lập Thành). */
+  luuNguyet?: 'dau-quan' | 'tieu-han';
 };
 
 export type DauVaoLaSo = {
@@ -185,6 +189,9 @@ const LUU_HA: Record<NonNullable<TuyChonAnSao['luuHa']>, number[]> = {
   'dinh-than-canh-mao': bang('Dậu Tuất Mùi Thân Tỵ Ngọ Mão Thìn Hợi Dần'),
   'dinh-thin-canh-than': bang('Dậu Tuất Mùi Thìn Tỵ Ngọ Thân Mão Hợi Dần'),
 };
+/** Văn Xương / Văn Khúc lưu theo can: Xương khởi Tỵ đi thuận, Khúc khởi Dậu đi nghịch, bỏ tứ mộ (Trung Châu). */
+const LUU_XUONG = bang('Tỵ Ngọ Thân Dậu Thân Dậu Hợi Tý Dần Mão');
+const LUU_KHUC = bang('Dậu Thân Ngọ Tỵ Ngọ Tỵ Mão Dần Tý Hợi');
 const THIEN_TRU = bang('Tỵ Ngọ Tý Tỵ Ngọ Thân Dần Ngọ Dậu Tuất');
 
 const VONG_BAC_SI = ['Bác Sĩ', 'Lực Sĩ', 'Thanh Long', 'Tiểu Hao', 'Tướng Quân', 'Tấu Thư', 'Phi Liêm', 'Hỷ Thần', 'Bệnh Phù', 'Đại Hao', 'Phục Binh', 'Quan Phủ'];
@@ -220,6 +227,8 @@ export const TUY_CHON_MAC_DINH: Required<TuyChonAnSao> = {
   tuHoaNham: 'luong-tu-ta-vu',
   tuHoaMau: 'tham-am-bat-co',
   luuHa: 'dinh-than-canh-thin',
+  tieuHan: 'nam-thuan-nu-nghich',
+  luuNguyet: 'dau-quan',
 };
 
 export function anLaSo(dv: DauVaoLaSo, tuyChon: TuyChonAnSao = {}): LaSo {
@@ -383,8 +392,10 @@ export function anLaSo(dv: DauVaoLaSo, tuyChon: TuyChonAnSao = {}): LaSo {
   cung[triet + 1].triet = true;
 
   // Tiểu vận: Dần-Ngọ-Tuất khởi Thìn, Thân-Tý-Thìn Tuất, Tỵ-Dậu-Sửu Mùi, Hợi-Mão-Mùi Sửu; nam thuận, nữ nghịch
+  // (tuỳ chọn: theo âm dương như đại vận)
   const khoiTV = theoTamHop(chiNam, ['Tuất', 'Mùi', 'Thìn', 'Sửu']);
-  for (let k = 0; k < 12; k++) cung[mod(khoiTV + (nam ? k : -k), 12)].tieuVan = mod(chiNam + k, 12);
+  const tvThuan = o.tieuHan === 'theo-am-duong' ? thuan : nam;
+  for (let k = 0; k < 12; k++) cung[mod(khoiTV + (tvThuan ? k : -k), 12)].tieuVan = mod(chiNam + k, 12);
 
   const qh = sinhKhac(naCuc.hanh, banMenh.hanh);
   const quanHeMenhCuc = {
@@ -433,7 +444,29 @@ export type LuuNien = {
   tieuVan: number; // chi cung tiểu vận
   luuThaiTue: number;
   sao: Array<{ ten: string; chi: number }>; // sao lưu (tiền tố "L.")
+  /** Sao lưu của đại vận (tiền tố "ĐV."): Tứ Hoá, Lộc Tồn, Kình, Đà, Khôi, Việt, Xương, Khúc theo can cung đại vận; Mã theo chi. */
+  daiVanSao: Array<{ ten: string; chi: number }>;
+  daiVanCan?: number;
 };
+
+/** Sao lưu theo một can (và chi để an Thiên Mã), với tiền tố `tien`. */
+function saoLuuTheoCan(ls: LaSo, can: number, chi: number, tien: string, coThem: boolean) {
+  const loc = LOC_TON[can];
+  const sao: Array<{ ten: string; chi: number }> = [
+    { ten: `${tien}Lộc Tồn`, chi: loc },
+    { ten: `${tien}Kình Dương`, chi: mod(loc + 1, 12) },
+    { ten: `${tien}Đà La`, chi: mod(loc - 1, 12) },
+    { ten: `${tien}Thiên Mã`, chi: theoTamHop(chi, ['Dần', 'Hợi', 'Thân', 'Tỵ']) },
+  ];
+  if (coThem) sao.push(
+    { ten: `${tien}Thiên Khôi`, chi: KHOI[can] }, { ten: `${tien}Thiên Việt`, chi: VIET[can] },
+    { ten: `${tien}Văn Xương`, chi: LUU_XUONG[can] }, { ten: `${tien}Văn Khúc`, chi: LUU_KHUC[can] },
+  );
+  ['Hóa Lộc', 'Hóa Quyền', 'Hóa Khoa', 'Hóa Kỵ'].forEach((ten, i) => {
+    sao.push({ ten: `${tien}${ten}`, chi: timSao(ls, bangTuHoa(ls.tuyChon)[can][i]) });
+  });
+  return sao;
+}
 
 /** Vận hạn của năm âm `namXem`: cung đại vận, tiểu vận, và các sao lưu chính. */
 export function luuNien(ls: LaSo, namXem: number): LuuNien {
@@ -441,20 +474,16 @@ export function luuNien(ls: LaSo, namXem: number): LuuNien {
   const tuoi = namXem - ls.dauVao.namAm + 1;
   const daiVan = ls.cung.find((c) => tuoi >= c.daiVan.tu && tuoi <= c.daiVan.den)?.chi ?? -1;
   const tieuVan = ls.cung.find((c) => c.tieuVan === cc.chi)!.chi;
-  const loc = LOC_TON[cc.can];
+  const [loc, kinh, da, ma, ...hoa] = saoLuuTheoCan(ls, cc.can, cc.chi, 'L.', false);
   const sao: Array<{ ten: string; chi: number }> = [
-    { ten: 'L.Thái Tuế', chi: cc.chi },
-    { ten: 'L.Lộc Tồn', chi: loc },
-    { ten: 'L.Kình Dương', chi: mod(loc + 1, 12) },
-    { ten: 'L.Đà La', chi: mod(loc - 1, 12) },
-    { ten: 'L.Thiên Mã', chi: theoTamHop(cc.chi, ['Dần', 'Hợi', 'Thân', 'Tỵ']) },
+    { ten: 'L.Thái Tuế', chi: cc.chi }, loc, kinh, da, ma,
     { ten: 'L.Tang Môn', chi: mod(cc.chi + 2, 12) },
     { ten: 'L.Bạch Hổ', chi: mod(cc.chi + 8, 12) },
     { ten: 'L.Thiên Khốc', chi: mod(6 - cc.chi, 12) },
     { ten: 'L.Thiên Hư', chi: mod(6 + cc.chi, 12) },
+    ...hoa,
   ];
-  ['L.Hóa Lộc', 'L.Hóa Quyền', 'L.Hóa Khoa', 'L.Hóa Kỵ'].forEach((ten, i) => {
-    sao.push({ ten, chi: timSao(ls, bangTuHoa(ls.tuyChon)[cc.can][i]) });
-  });
-  return { nam: namXem, tenNam: cc.ten, tuoi, daiVan, tieuVan, luuThaiTue: cc.chi, sao };
+  const daiVanCan = daiVan >= 0 ? ls.cung[daiVan].can : undefined;
+  const daiVanSao = daiVanCan === undefined ? [] : saoLuuTheoCan(ls, daiVanCan, daiVan, 'ĐV.', true);
+  return { nam: namXem, tenNam: cc.ten, tuoi, daiVan, tieuVan, luuThaiTue: cc.chi, sao, daiVanSao, daiVanCan };
 }

@@ -28,6 +28,12 @@ const LUU_HA: LuaChon<TuyChonLaSo['luuHa']> = [
   { gt: 'dinh-than-canh-thin', nhan: 'Đinh Thân · Canh Thìn · Tân Mão' }, { gt: 'dinh-than-canh-mao', nhan: 'Đinh Thân · Canh Mão · Tân Thìn' },
   { gt: 'dinh-thin-canh-than', nhan: 'Đinh Thìn · Canh Thân · Tân Mão (bảng cũ)' },
 ];
+const TIEU_HAN: LuaChon<TuyChonLaSo['tieuHan']> = [
+  { gt: 'nam-thuan-nu-nghich', nhan: 'Nam đi thuận, nữ đi nghịch (phổ biến)' }, { gt: 'theo-am-duong', nhan: 'Theo âm dương như đại vận' },
+];
+const LUU_NGUYET: LuaChon<TuyChonLaSo['luuNguyet']> = [
+  { gt: 'dau-quan', nhan: 'Tháng Giêng tại lưu Đẩu Quân (phổ biến)' }, { gt: 'tieu-han', nhan: 'Tháng Giêng tại cung tiểu hạn' },
+];
 const HOA_MAU: LuaChon<TuyChonLaSo['tuHoaMau']> = [{ gt: 'tham-am-bat-co', nhan: 'Khoa ở Hữu Bật' }, { gt: 'tham-am-duong-co', nhan: 'Khoa ở Thái Dương' }];
 
 /** Kiểm tra ngày nhập; trả câu báo lỗi hoặc null. */
@@ -162,6 +168,8 @@ export default function LapLaSo() {
           <Chon ten="Tứ Hoá năm Nhâm" ds={HOA_NHAM} gt={tc.tuHoaNham} doi={(v) => doiTc({ tuHoaNham: v })} />
           <Chon ten="Tứ Hoá năm Mậu" ds={HOA_MAU} gt={tc.tuHoaMau} doi={(v) => doiTc({ tuHoaMau: v })} />
           <Chon ten="Sao Lưu Hà (năm Đinh, Canh, Tân)" ds={LUU_HA} gt={tc.luuHa} doi={(v) => doiTc({ luuHa: v })} />
+          <Chon ten="Chiều đi của tiểu hạn" ds={TIEU_HAN} gt={tc.tieuHan} doi={(v) => doiTc({ tieuHan: v })} />
+          <Chon ten="Khởi hạn tháng (lưu nguyệt)" ds={LUU_NGUYET} gt={tc.luuNguyet} doi={(v) => doiTc({ luuNguyet: v })} />
           {hs.tuyChon && <button type="button" className="nut-phu" onClick={() => doi({ tuyChon: undefined })}>Về mặc định</button>}
         </details>
 
