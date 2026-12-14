@@ -41,14 +41,16 @@ export type Cung = {
 };
 
 export type TuyChonAnSao = {
-  /** Sinh tháng nhuận: tính như tháng đó (mặc định), như tháng sau, hoặc 1–15 tháng đó / 16+ tháng sau. */
+  /** Sinh tháng nhuận: 1–15 tháng đó / 16+ tháng sau (mặc định, đa số sách), như tháng đó, hoặc như tháng sau. */
   thangNhuan?: 'thang-hien-tai' | 'thang-sau' | 'chia-doi';
   /** Tứ Hoá can Canh (Lộc–Quyền–Khoa–Kỵ). Mặc định Dương–Vũ–Âm–Đồng. */
   tuHoaCanh?: 'duong-vu-am-dong' | 'duong-vu-dong-am' | 'duong-vu-phu-dong' | 'duong-vu-dong-tuong';
-  /** Tứ Hoá can Nhâm: Khoa ở Thiên Phủ (mặc định) hay Tả Phù. */
+  /** Tứ Hoá can Nhâm: Khoa ở Tả Phù (mặc định, bảng truyền thống VN) hay Thiên Phủ (Toàn Thư / Trung Châu). */
   tuHoaNham?: 'luong-tu-phu-vu' | 'luong-tu-ta-vu';
   /** Tứ Hoá can Mậu: Khoa ở Hữu Bật (mặc định) hay Thái Dương. */
   tuHoaMau?: 'tham-am-bat-co' | 'tham-am-duong-co';
+  /** Lưu Hà can Đinh/Canh/Tân: Thân–Thìn–Mão (mặc định), Thân–Mão–Thìn, hoặc Thìn–Thân–Mão (bảng cũ). */
+  luuHa?: 'dinh-than-canh-thin' | 'dinh-than-canh-mao' | 'dinh-thin-canh-than';
 };
 
 export type DauVaoLaSo = {
@@ -120,10 +122,11 @@ export const MIEU_HAM: Record<string, string> = {
 export const DAC_DIA_PHU: Record<string, { dac: string; hamConLai: boolean }> = {
   'Kình Dương': { dac: 'Thìn Tuất Sửu Mùi', hamConLai: true },
   'Đà La': { dac: 'Thìn Tuất Sửu Mùi', hamConLai: true },
-  'Hỏa Tinh': { dac: 'Dần Mão Thìn Tỵ Ngọ', hamConLai: false },
-  'Linh Tinh': { dac: 'Dần Mão Thìn Tỵ Ngọ', hamConLai: false },
-  'Văn Xương': { dac: 'Thìn Tuất Sửu Mùi Tỵ Hợi', hamConLai: false },
-  'Văn Khúc': { dac: 'Thìn Tuất Sửu Mùi Tỵ Hợi', hamConLai: false },
+  // Hỏa Linh, Xương Khúc: gần như mọi sách đều có "hãm địa" → các cung còn lại là hãm (Tử Vi Khảo Luận).
+  'Hỏa Tinh': { dac: 'Dần Mão Thìn Tỵ Ngọ', hamConLai: true },
+  'Linh Tinh': { dac: 'Dần Mão Thìn Tỵ Ngọ', hamConLai: true },
+  'Văn Xương': { dac: 'Thìn Tuất Sửu Mùi Tỵ Hợi', hamConLai: true },
+  'Văn Khúc': { dac: 'Thìn Tuất Sửu Mùi Tỵ Hợi', hamConLai: true },
   'Địa Không': { dac: 'Dần Thân Tỵ Hợi', hamConLai: true },
   'Địa Kiếp': { dac: 'Dần Thân Tỵ Hợi', hamConLai: true },
   'Hóa Kỵ': { dac: 'Thìn Tuất Sửu Mùi', hamConLai: true },
@@ -176,7 +179,12 @@ const KHOI = bang('Sửu Tý Hợi Hợi Sửu Tý Ngọ Ngọ Mão Mão');
 const VIET = bang('Mùi Thân Dậu Dậu Mùi Thân Dần Dần Tỵ Tỵ');
 const THIEN_QUAN = bang('Mùi Thìn Tỵ Dần Mão Dậu Hợi Dậu Tuất Ngọ');
 const THIEN_PHUC = bang('Dậu Thân Tý Hợi Mão Dần Ngọ Tỵ Ngọ Tỵ');
-const LUU_HA = bang('Dậu Tuất Mùi Thìn Tỵ Ngọ Thân Mão Hợi Dần');
+/** Lưu Hà: cả 7 nguồn có bảng đủ đều an Đinh ở Thân; Canh/Tân chia hai luồng. Bảng Đinh Thìn/Canh Thân chỉ còn là dị bản. */
+const LUU_HA: Record<NonNullable<TuyChonAnSao['luuHa']>, number[]> = {
+  'dinh-than-canh-thin': bang('Dậu Tuất Mùi Thân Tỵ Ngọ Thìn Mão Hợi Dần'),
+  'dinh-than-canh-mao': bang('Dậu Tuất Mùi Thân Tỵ Ngọ Mão Thìn Hợi Dần'),
+  'dinh-thin-canh-than': bang('Dậu Tuất Mùi Thìn Tỵ Ngọ Thân Mão Hợi Dần'),
+};
 const THIEN_TRU = bang('Tỵ Ngọ Tý Tỵ Ngọ Thân Dần Ngọ Dậu Tuất');
 
 const VONG_BAC_SI = ['Bác Sĩ', 'Lực Sĩ', 'Thanh Long', 'Tiểu Hao', 'Tướng Quân', 'Tấu Thư', 'Phi Liêm', 'Hỷ Thần', 'Bệnh Phù', 'Đại Hao', 'Phục Binh', 'Quan Phủ'];
@@ -207,10 +215,11 @@ export function viTriTuVi(cuc: number, ngay: number): number {
 export const canCung = (canNam: number, chi: number) => mod((canNam % 5) * 2 + 2 + mod(chi - 2, 12), 10);
 
 export const TUY_CHON_MAC_DINH: Required<TuyChonAnSao> = {
-  thangNhuan: 'thang-hien-tai',
+  thangNhuan: 'chia-doi',
   tuHoaCanh: 'duong-vu-am-dong',
-  tuHoaNham: 'luong-tu-phu-vu',
+  tuHoaNham: 'luong-tu-ta-vu',
   tuHoaMau: 'tham-am-bat-co',
+  luuHa: 'dinh-than-canh-thin',
 };
 
 export function anLaSo(dv: DauVaoLaSo, tuyChon: TuyChonAnSao = {}): LaSo {
@@ -287,7 +296,7 @@ export function anLaSo(dv: DauVaoLaSo, tuyChon: TuyChonAnSao = {}): LaSo {
   them(VIET[canNam], 'Thiên Việt', 'cat-tinh');
   them(THIEN_QUAN[canNam], 'Thiên Quan', 'phu-tinh');
   them(THIEN_PHUC[canNam], 'Thiên Phúc', 'phu-tinh');
-  them(LUU_HA[canNam], 'Lưu Hà', 'phu-tinh');
+  them(LUU_HA[o.luuHa][canNam], 'Lưu Hà', 'phu-tinh');
   them(THIEN_TRU[canNam], 'Thiên Trù', 'phu-tinh');
 
   // Sao theo chi năm

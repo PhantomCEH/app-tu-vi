@@ -17,13 +17,17 @@ const CHE_DO_GIO: LuaChon<CheDoGio> = [
   { gt: 'dong-ho', nhan: 'Giữ nguyên giờ đồng hồ', moTa: 'Không điều chỉnh gì.' },
 ];
 const THANG_NHUAN: LuaChon<TuyChonLaSo['thangNhuan']> = [
-  { gt: 'thang-hien-tai', nhan: 'Tính như tháng đó' }, { gt: 'thang-sau', nhan: 'Tính như tháng sau' }, { gt: 'chia-doi', nhan: 'Ngày 1–15 tháng đó, 16 trở đi tháng sau' },
+  { gt: 'chia-doi', nhan: 'Ngày 1–15 tháng đó, 16 trở đi tháng sau (đa số sách)' }, { gt: 'thang-hien-tai', nhan: 'Tính như tháng đó' }, { gt: 'thang-sau', nhan: 'Tính như tháng sau' },
 ];
 const HOA_CANH: LuaChon<TuyChonLaSo['tuHoaCanh']> = [
   { gt: 'duong-vu-am-dong', nhan: 'Dương – Vũ – Âm – Đồng' }, { gt: 'duong-vu-dong-am', nhan: 'Dương – Vũ – Đồng – Âm' },
   { gt: 'duong-vu-phu-dong', nhan: 'Dương – Vũ – Phủ – Đồng' }, { gt: 'duong-vu-dong-tuong', nhan: 'Dương – Vũ – Đồng – Tướng' },
 ];
-const HOA_NHAM: LuaChon<TuyChonLaSo['tuHoaNham']> = [{ gt: 'luong-tu-phu-vu', nhan: 'Khoa ở Thiên Phủ' }, { gt: 'luong-tu-ta-vu', nhan: 'Khoa ở Tả Phù' }];
+const HOA_NHAM: LuaChon<TuyChonLaSo['tuHoaNham']> = [{ gt: 'luong-tu-ta-vu', nhan: 'Khoa ở Tả Phù (bảng truyền thống VN)' }, { gt: 'luong-tu-phu-vu', nhan: 'Khoa ở Thiên Phủ (Toàn Thư, Trung Châu)' }];
+const LUU_HA: LuaChon<TuyChonLaSo['luuHa']> = [
+  { gt: 'dinh-than-canh-thin', nhan: 'Đinh Thân · Canh Thìn · Tân Mão' }, { gt: 'dinh-than-canh-mao', nhan: 'Đinh Thân · Canh Mão · Tân Thìn' },
+  { gt: 'dinh-thin-canh-than', nhan: 'Đinh Thìn · Canh Thân · Tân Mão (bảng cũ)' },
+];
 const HOA_MAU: LuaChon<TuyChonLaSo['tuHoaMau']> = [{ gt: 'tham-am-bat-co', nhan: 'Khoa ở Hữu Bật' }, { gt: 'tham-am-duong-co', nhan: 'Khoa ở Thái Dương' }];
 
 /** Kiểm tra ngày nhập; trả câu báo lỗi hoặc null. */
@@ -157,6 +161,7 @@ export default function LapLaSo() {
           <Chon ten="Tứ Hoá năm Canh (Lộc – Quyền – Khoa – Kỵ)" ds={HOA_CANH} gt={tc.tuHoaCanh} doi={(v) => doiTc({ tuHoaCanh: v })} />
           <Chon ten="Tứ Hoá năm Nhâm" ds={HOA_NHAM} gt={tc.tuHoaNham} doi={(v) => doiTc({ tuHoaNham: v })} />
           <Chon ten="Tứ Hoá năm Mậu" ds={HOA_MAU} gt={tc.tuHoaMau} doi={(v) => doiTc({ tuHoaMau: v })} />
+          <Chon ten="Sao Lưu Hà (năm Đinh, Canh, Tân)" ds={LUU_HA} gt={tc.luuHa} doi={(v) => doiTc({ luuHa: v })} />
           {hs.tuyChon && <button type="button" className="nut-phu" onClick={() => doi({ tuyChon: undefined })}>Về mặc định</button>}
         </details>
 

@@ -230,12 +230,13 @@ function veTrungTam(ls: LaSo, ln: LuuNien | undefined, o: TuyChonVe, gd: GiaoDie
 const TEN_TUY_CHON: Record<string, string> = {
   'duong-vu-am-dong': 'Dương·Vũ·Âm·Đồng', 'duong-vu-dong-am': 'Dương·Vũ·Đồng·Âm', 'duong-vu-phu-dong': 'Dương·Vũ·Phủ·Đồng', 'duong-vu-dong-tuong': 'Dương·Vũ·Đồng·Tướng',
   'luong-tu-phu-vu': 'Khoa Thiên Phủ', 'luong-tu-ta-vu': 'Khoa Tả Phù', 'tham-am-bat-co': 'Khoa Hữu Bật', 'tham-am-duong-co': 'Khoa Thái Dương',
+  'dinh-than-canh-thin': 'Đinh Thân·Canh Thìn', 'dinh-than-canh-mao': 'Đinh Thân·Canh Mão', 'dinh-thin-canh-than': 'Đinh Thìn·Canh Thân',
   'thang-hien-tai': 'tính như tháng đó', 'thang-sau': 'tính như tháng sau', 'chia-doi': '1–15 tháng đó, 16+ tháng sau',
 };
 /** Dòng mô tả trường phái đang dùng (Tứ Hoá Canh/Nhâm/Mậu, tháng nhuận). */
 export const moTaTuyChon = (ls: LaSo) => {
   const p = ls.tuyChon;
-  return `Tứ Hoá Canh ${TEN_TUY_CHON[p.tuHoaCanh]} · Nhâm ${TEN_TUY_CHON[p.tuHoaNham]} · Mậu ${TEN_TUY_CHON[p.tuHoaMau]} · Tháng nhuận ${TEN_TUY_CHON[p.thangNhuan]}`;
+  return `Tứ Hoá Canh ${TEN_TUY_CHON[p.tuHoaCanh]} · Nhâm ${TEN_TUY_CHON[p.tuHoaNham]} · Mậu ${TEN_TUY_CHON[p.tuHoaMau]} · Tháng nhuận ${TEN_TUY_CHON[p.thangNhuan]} · Lưu Hà ${TEN_TUY_CHON[p.luuHa]}`;
 };
 
 /** Vẽ toàn bộ lá số thành chuỗi SVG (viewBox 1000×1000). */

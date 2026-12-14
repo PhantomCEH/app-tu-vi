@@ -96,7 +96,7 @@ test('Sao theo can năm', () => {
     'Thiên Việt': 'Mùi Thân Dậu Dậu Mùi Thân Dần Dần Tỵ Tỵ',
     'Thiên Quan': 'Mùi Thìn Tỵ Dần Mão Dậu Hợi Dậu Tuất Ngọ',
     'Thiên Phúc': 'Dậu Thân Tý Hợi Mão Dần Ngọ Tỵ Ngọ Tỵ',
-    'Lưu Hà': 'Dậu Tuất Mùi Thìn Tỵ Ngọ Thân Mão Hợi Dần',
+    'Lưu Hà': 'Dậu Tuất Mùi Thân Tỵ Ngọ Thìn Mão Hợi Dần', // mặc định: Đinh Thân, Canh Thìn, Tân Mão
     'Thiên Trù': 'Tỵ Ngọ Tý Tỵ Ngọ Thân Dần Ngọ Dậu Tuất',
   };
   for (const [sao, s] of Object.entries(bangCan)) row(s).forEach((chi, can) => {
@@ -119,11 +119,13 @@ test('Tứ Hoá (bài gốc dùng biến thể Canh Dương-Vũ-Đồng-Âm, Nh�
     assert.equal(timSao(l, hoa), timSao(l, ten[t]), `${hoa} can ${can}`);
     assert.equal(l.cung[timSao(l, hoa)].sao.find((x) => x.ten === hoa)!.goc, ten[t]);
   });
-  // mặc định (phổ biến ở VN): Canh Khoa Thái Âm, Kỵ Thiên Đồng; Nhâm Khoa Thiên Phủ
+  // mặc định (phổ biến ở VN): Canh Khoa Thái Âm, Kỵ Thiên Đồng; Nhâm Khoa Tả Phù (tuỳ chọn: Thiên Phủ)
   const canh = ls({ namAm: namCo(6, 6) });
   assert.equal(timSao(canh, 'Hóa Kỵ'), timSao(canh, 'Thiên Đồng'));
   const nham = ls({ namAm: namCo(8, 8) });
-  assert.equal(timSao(nham, 'Hóa Khoa'), timSao(nham, 'Thiên Phủ'));
+  assert.equal(timSao(nham, 'Hóa Khoa'), timSao(nham, 'Tả Phù'));
+  const nhamPhu = ls({ namAm: namCo(8, 8) }, { tuHoaNham: 'luong-tu-phu-vu' });
+  assert.equal(timSao(nhamPhu, 'Hóa Khoa'), timSao(nhamPhu, 'Thiên Phủ'));
 });
 
 test('Sao theo chi năm', () => {
@@ -291,7 +293,10 @@ test('đắc/hãm phụ tinh theo nguồn', () => {
   assert.equal(dacTinhPhu('Kình Dương', C('Thìn')), 'Đ');
   assert.equal(dacTinhPhu('Kình Dương', C('Ngọ')), 'H');
   assert.equal(dacTinhPhu('Hỏa Tinh', C('Dần')), 'Đ');
-  assert.equal(dacTinhPhu('Hỏa Tinh', C('Thân')), undefined); // nguồn không nói hãm
+  assert.equal(dacTinhPhu('Hỏa Tinh', C('Thân')), 'H');
+  assert.equal(dacTinhPhu('Linh Tinh', C('Tý')), 'H');
+  assert.equal(dacTinhPhu('Văn Xương', C('Ngọ')), 'H');
+  assert.equal(dacTinhPhu('Văn Khúc', C('Tỵ')), 'Đ');
   assert.equal(dacTinhPhu('Địa Kiếp', C('Hợi')), 'Đ');
   assert.equal(dacTinhPhu('Thiên Riêu', C('Tý')), 'H');
   assert.equal(dacTinhPhu('Lộc Tồn', C('Dần')), undefined);
@@ -301,4 +306,17 @@ test('đắc/hãm phụ tinh theo nguồn', () => {
     for (const c of l.cung) for (const s of c.sao)
       if (s.nhom !== 'chinh-tinh') assert.equal(s.dacTinh, dacTinhPhu(s.ten, c.chi), `${s.ten} ở ${c.tenChi}`);
   }
+});
+
+test('Lưu Hà: tuỳ chọn hai luồng Đinh Thân và bảng cũ', () => {
+  const o = (luuHa: TuyChonAnSao['luuHa']) => (can: number) => CHI[timSao(ls({ namAm: namCo(can, can) }, { luuHa }), 'Lưu Hà')];
+  assert.deepEqual([3, 6, 7].map(o('dinh-than-canh-thin')), ['Thân', 'Thìn', 'Mão']);
+  assert.deepEqual([3, 6, 7].map(o('dinh-than-canh-mao')), ['Thân', 'Mão', 'Thìn']);
+  assert.deepEqual([3, 6, 7].map(o('dinh-thin-canh-than')), ['Thìn', 'Thân', 'Mão']);
+});
+
+test('tháng nhuận mặc định chia đôi: 1–15 tháng đó, 16+ tháng sau', () => {
+  assert.equal(ls({ thangAm: 4, ngayAm: 15, nhuan: true }).thangTinh, 4);
+  assert.equal(ls({ thangAm: 4, ngayAm: 16, nhuan: true }).thangTinh, 5);
+  assert.equal(ls({ thangAm: 4, ngayAm: 16, nhuan: true }, { thangNhuan: 'thang-hien-tai' }).thangTinh, 4);
 });
